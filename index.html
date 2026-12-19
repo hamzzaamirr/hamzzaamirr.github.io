@@ -324,11 +324,48 @@
 
   /* Education */
   .edu { padding: 36px; display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
-  .edu-icon { width: 72px; height: 72px; border-radius: 20px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: var(--accent-ink); flex-shrink: 0; }
-  .edu-icon svg { width: 34px; height: 34px; }
   .edu h3 { font-family: var(--font-display); font-size: 1.5rem; letter-spacing: -.02em; }
   .edu p { color: var(--muted); }
   .edu .date { margin-left: auto; }
+
+  /* Logo tiles */
+  .logo-tile {
+    flex-shrink: 0; display: grid; place-items: center; overflow: hidden;
+    width: 60px; height: 60px; border-radius: 16px; padding: 9px;
+    background: #ffffff; border: 1px solid var(--border-strong);
+    box-shadow: 0 8px 24px -12px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.6);
+  }
+  .logo-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .logo-tile.indus { background: #FAF9F4; padding: 6px; }
+  .logo-tile.lg { width: 76px; height: 76px; border-radius: 20px; padding: 10px; }
+  .tl-org { display: flex; align-items: center; gap: 18px; }
+  [data-theme="light"] .logo-tile { box-shadow: 0 8px 20px -14px rgba(20,30,40,.35); }
+
+  /* DiPGOS product badge */
+  .work-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: 56px; }
+  .work-head .section-sub { margin-bottom: 0; }
+  .product {
+    display: flex; align-items: center; gap: 16px; padding: 14px 22px 14px 14px;
+    border: 1px solid var(--border); border-radius: 20px; background: var(--card);
+  }
+  .product-mark {
+    width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center;
+    background: radial-gradient(circle at 50% 45%, rgba(240,172,36,.16), transparent 65%), var(--bg-2);
+    border: 1px solid var(--border);
+  }
+  .product-mark svg { width: 52px; height: 52px; }
+  .product-name { font-family: var(--font-display); font-weight: 700; font-size: 1.3rem; letter-spacing: -.02em; line-height: 1.1; }
+  .product-tag { color: var(--muted); font-size: .85rem; }
+  [data-theme="dark"] {
+    --b-node-1: #FFFFFF; --b-node-2: #EAF1FB; --b-node-3: #9CB9E0;
+    --b-node-glow-1: rgba(187,213,255,.5); --b-node-glow-2: rgba(187,213,255,0);
+    --b-beam-1: #F6C25A; --b-beam-2: #B98523; --b-link: rgba(95,134,196,.45);
+  }
+  [data-theme="light"] {
+    --b-node-1: #6E90C4; --b-node-2: #49648F; --b-node-3: #12233F;
+    --b-node-glow-1: rgba(46,90,124,.16); --b-node-glow-2: rgba(46,90,124,0);
+    --b-beam-1: #E8A020; --b-beam-2: #C98A1C; --b-link: rgba(46,90,124,.5);
+  }
 
   /* Contact */
   .contact-card { padding: 70px 40px; text-align: center; overflow: hidden; }
@@ -602,7 +639,7 @@
       <div class="tl-item reveal">
         <div class="card tl-card">
           <div class="tl-head">
-            <div><h3>Software Engineering Intern</h3><div class="org">Indus Technology Solutions · DiPGOS</div></div>
+            <div class="tl-org"><span class="logo-tile indus"><img src="logos/indus.png" alt="Indus Technology Solutions logo" width="48" height="19"></span><div><h3>Software Engineering Intern</h3><div class="org">Indus Technology Solutions · DiPGOS</div></div></div>
             <span class="date">Oct 2026 – Present</span>
           </div>
           <ul>
@@ -615,7 +652,7 @@
       <div class="tl-item past reveal d1">
         <div class="card tl-card">
           <div class="tl-head">
-            <div><h3>MERN Stack Intern</h3><div class="org">PITB</div></div>
+            <div class="tl-org"><span class="logo-tile"><img src="logos/pitb.png" alt="PITB logo" width="42" height="42"></span><div><h3>MERN Stack Intern</h3><div class="org">PITB · Punjab Information Technology Board</div></div></div>
             <span class="date">Aug 2024 – Jan 2025</span>
           </div>
           <ul>
@@ -633,8 +670,16 @@
 <section id="work">
   <div class="container">
     <div class="eyebrow reveal">05 · Featured work</div>
-    <h2 class="reveal d1">What I built on DiPGOS.</h2>
-    <p class="section-sub reveal d2">Six features I took from idea to production.</p>
+    <div class="work-head">
+      <div>
+        <h2 class="reveal d1">What I built on DiPGOS.</h2>
+        <p class="section-sub reveal d2">Six features I took from idea to production.</p>
+      </div>
+      <div class="product reveal d2">
+        <span class="product-mark"><svg viewBox="0 0 200 200" fill="none" role="img" aria-label="DiPGOS logo"><defs><radialGradient id="dg-c" cx="50%" cy="38%" r="62%"><stop offset="0" style="stop-color:#FFE08A"/><stop offset="45%" style="stop-color:#F0AC24"/><stop offset="100%" style="stop-color:#CE8A17"/></radialGradient><radialGradient id="dg-nd" cx="50%" cy="40%" r="62%"><stop offset="0" style="stop-color:var(--b-node-1)"/><stop offset="40%" style="stop-color:var(--b-node-2)"/><stop offset="100%" style="stop-color:var(--b-node-3)"/></radialGradient><radialGradient id="dg-cg" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:rgba(240,172,36,.5)"/><stop offset="60%" style="stop-color:rgba(232,160,32,.1)"/><stop offset="100%" style="stop-color:rgba(232,160,32,0)"/></radialGradient><radialGradient id="dg-ng" cx="50%" cy="50%" r="50%"><stop offset="0" style="stop-color:var(--b-node-glow-1)"/><stop offset="100%" style="stop-color:var(--b-node-glow-2)"/></radialGradient><radialGradient id="dg-b" cx="50%" cy="50%" r="55%" gradientUnits="userSpaceOnUse" fx="100" fy="100"><stop offset="0" style="stop-color:var(--b-beam-1)"/><stop offset="100%" style="stop-color:var(--b-beam-2)"/></radialGradient></defs><g style="stroke:var(--b-link)" stroke-width="1.4"><path d="M75.0 50.2 Q93.7 47.0 103.4 30.6"/><path d="M162.3 137.6 Q139.6 137.5 122.5 152.5"/><path d="M97.0 169.9 Q93.4 153.1 77.5 146.6"/><path d="M34.7 76.4 Q21.8 91.5 24.4 111.1"/><path d="M143.9 57.8 Q143.3 73.6 156.8 81.9"/></g><g fill="url(#dg-b)"><path d="M103.0 98.5 Q95.5 71.1 75.9 49.7 L74.0 50.7 Q91.4 73.1 97.0 101.5 Z"/><path d="M98.2 102.9 Q125.5 128.2 161.7 138.5 L162.9 136.6 Q127.8 124.3 101.8 97.1 Z"/><path d="M96.6 99.9 Q87.8 134.5 95.9 169.9 L98.1 170.0 Q92.3 134.7 103.4 100.1 Z"/><path d="M101.2 96.8 Q70.9 78.2 35.0 75.4 L34.3 77.4 Q69.4 82.5 98.8 103.2 Z"/><path d="M102.4 102.5 Q128.6 85.8 144.7 58.6 L143.2 57.0 Q125.5 82.5 97.6 97.5 Z"/><path d="M96.9 98.5 Q81.2 119.6 76.5 146.1 L78.5 147.0 Q85.2 121.6 103.1 101.5 Z"/><path d="M97.9 97.3 Q65.2 114.0 43.3 144.1 L44.7 145.8 Q68.0 117.5 102.1 102.7 Z"/><path d="M96.9 101.3 Q102.9 129.8 121.5 152.9 L123.5 152.0 Q107.0 128.0 103.1 98.7 Z"/><path d="M99.5 96.6 Q60.5 94.3 24.2 110.0 L24.5 112.2 Q61.2 98.7 100.5 103.4 Z"/><path d="M101.0 103.2 Q131.3 99.9 157.2 83.0 L156.5 80.9 Q129.9 95.6 99.0 96.8 Z"/><path d="M103.4 100.2 Q112.3 65.8 104.5 30.7 L102.3 30.6 Q107.8 65.6 96.6 99.8 Z"/></g><circle cx="75.0" cy="50.2" r="18.3" fill="url(#dg-ng)"/><circle cx="162.3" cy="137.6" r="19.3" fill="url(#dg-ng)"/><circle cx="97.0" cy="169.9" r="20.7" fill="url(#dg-ng)"/><circle cx="34.7" cy="76.4" r="20.5" fill="url(#dg-ng)"/><circle cx="143.9" cy="57.8" r="21.1" fill="url(#dg-ng)"/><circle cx="77.5" cy="146.6" r="19.1" fill="url(#dg-ng)"/><circle cx="44.0" cy="144.9" r="17.9" fill="url(#dg-ng)"/><circle cx="122.5" cy="152.5" r="23.9" fill="url(#dg-ng)"/><circle cx="24.4" cy="111.1" r="24.6" fill="url(#dg-ng)"/><circle cx="156.8" cy="81.9" r="17.7" fill="url(#dg-ng)"/><circle cx="103.4" cy="30.6" r="22.7" fill="url(#dg-ng)"/><circle cx="75.0" cy="50.2" r="7.0" fill="url(#dg-nd)"/><circle cx="162.3" cy="137.6" r="7.4" fill="url(#dg-nd)"/><circle cx="97.0" cy="169.9" r="8.0" fill="url(#dg-nd)"/><circle cx="34.7" cy="76.4" r="7.9" fill="url(#dg-nd)"/><circle cx="143.9" cy="57.8" r="8.1" fill="url(#dg-nd)"/><circle cx="77.5" cy="146.6" r="7.3" fill="url(#dg-nd)"/><circle cx="44.0" cy="144.9" r="6.9" fill="url(#dg-nd)"/><circle cx="122.5" cy="152.5" r="9.2" fill="url(#dg-nd)"/><circle cx="24.4" cy="111.1" r="9.4" fill="url(#dg-nd)"/><circle cx="156.8" cy="81.9" r="6.8" fill="url(#dg-nd)"/><circle cx="103.4" cy="30.6" r="8.7" fill="url(#dg-nd)"/><circle cx="100" cy="100" r="46" fill="url(#dg-cg)"/><circle cx="100" cy="100" r="25" fill="url(#dg-c)"/><circle cx="100" cy="100" r="25" fill="none" stroke="#FBF9F4" stroke-width="2.6"/></svg></span>
+        <div><div class="product-name">DiPGOS</div><div class="product-tag">Construction project management platform</div></div>
+      </div>
+    </div>
     <div class="work-grid">
       <article class="card work reveal">
         <div class="work-top">
@@ -701,7 +746,7 @@
   <div class="container">
     <div class="eyebrow reveal">06 · Education</div>
     <div class="card edu reveal d1">
-      <div class="edu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
+      <span class="logo-tile lg"><img src="logos/umt.png" alt="University of Management and Technology logo" width="56" height="56"></span>
       <div>
         <h3>BS Computer Science</h3>
         <p>University of Management and Technology (UMT), Lahore</p>
